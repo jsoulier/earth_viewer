@@ -14,7 +14,6 @@ configure_file(LICENSE.txt ${BINARY_DIR} COPYONLY)
 configure_file(README.md ${BINARY_DIR} COPYONLY)
 
 set(CESIUM_TESTS_ENABLED OFF)
-set(GLM_BUILD_LIBRARY OFF)
 set(TF_BUILD_EXAMPLES OFF)
 set(TF_BUILD_TESTS OFF)
 
@@ -42,8 +41,8 @@ target_link_libraries(earth_viewer PRIVATE
     CesiumQuantizedMeshTerrain
     CesiumUtility
     SDL3::SDL3
-    Taskflow::Taskflow
-    glm::glm
+    Taskflow
+    glm
     imgui
     nlohmann_json
 )
