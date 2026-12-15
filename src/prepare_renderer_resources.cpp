@@ -183,15 +183,15 @@ CesiumAsync::Future<Cesium3DTilesSelection::TileLoadResultAndRenderResources> Pr
             {
                 overlay0Accessor = CesiumGltf::Model::getSafe(&model.accessors, overlay0It->second);
             }
-            const CesiumGltf::Accessor* texCoordAccessor = nullptr;
+            const CesiumGltf::Accessor* texcoordAccessor = nullptr;
             const CesiumGltf::Material* material = CesiumGltf::Model::getSafe(&model.materials, primitive.material);
             if (material && material->pbrMetallicRoughness && material->pbrMetallicRoughness->baseColorTexture)
             {
-                const int64_t texCoordSet = material->pbrMetallicRoughness->baseColorTexture->texCoord;
-                const std::string attributeName = std::format("TEXCOORD_{}", texCoordSet);
-                if (auto texCoordIt = primitive.attributes.find(attributeName); texCoordIt != primitive.attributes.end())
+                const int64_t texcoordSet = material->pbrMetallicRoughness->baseColorTexture->texCoord;
+                const std::string attributeName = std::format("TEXCOORD_{}", texcoordSet);
+                if (auto texcoordIt = primitive.attributes.find(attributeName); texcoordIt != primitive.attributes.end())
                 {
-                    texCoordAccessor = CesiumGltf::Model::getSafe(&model.accessors, texCoordIt->second);
+                    texcoordAccessor = CesiumGltf::Model::getSafe(&model.accessors, texcoordIt->second);
                 }
             }
             SDL_GPUTexture* baseColorTexture = nullptr;
@@ -252,7 +252,7 @@ CesiumAsync::Future<Cesium3DTilesSelection::TileLoadResultAndRenderResources> Pr
                     auto position = positionView[i];
                     vertexData[i].Position = glm::vec3(position.value[0], position.value[1], position.value[2]);
                     vertexData[i].Normal = glm::vec3(0.0f);
-                    vertexData[i].TexCoord = glm::vec2(0.0f);
+                    vertexData[i].Texcoord = glm::vec2(0.0f);
                     vertexData[i].Overlay0 = glm::vec2(0.0f);
                 }
             });
@@ -272,19 +272,19 @@ CesiumAsync::Future<Cesium3DTilesSelection::TileLoadResultAndRenderResources> Pr
                     }
                 });
             }
-            if (texCoordAccessor)
+            if (texcoordAccessor)
             {
-                CesiumGltf::createAccessorView(model, *texCoordAccessor, [&](auto&& texCoordView)
+                CesiumGltf::createAccessorView(model, *texcoordAccessor, [&](auto&& texcoordView)
                 {
-                    if (texCoordView.status() != CesiumGltf::AccessorViewStatus::Valid)
+                    if (texcoordView.status() != CesiumGltf::AccessorViewStatus::Valid)
                     {
-                        SDL_Log("TexCoord view was invalid");
+                        SDL_Log("Texcoord view was invalid");
                         return;
                     }
-                    for (uint32_t i = 0; i < std::min(numVertices, uint32_t(texCoordView.size())); i++)
+                    for (uint32_t i = 0; i < std::min(numVertices, uint32_t(texcoordView.size())); i++)
                     {
-                        auto texCoord = texCoordView[i];
-                        vertexData[i].TexCoord = glm::vec2(texCoord.value[0], texCoord.value[1]);
+                        auto texcoord = texcoordView[i];
+                        vertexData[i].Texcoord = glm::vec2(texcoord.value[0], texcoord.value[1]);
                     }
                 });
             }

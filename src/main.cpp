@@ -50,7 +50,7 @@ static bool CreateTilesetPipeline()
     attributes[1].offset = offsetof(RendererVertex, Normal);
     attributes[2].format = SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2;
     attributes[2].location = 2;
-    attributes[2].offset = offsetof(RendererVertex, TexCoord);
+    attributes[2].offset = offsetof(RendererVertex, Texcoord);
     attributes[3].format = SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2;
     attributes[3].location = 3;
     attributes[3].offset = offsetof(RendererVertex, Overlay0);

@@ -32,7 +32,7 @@ struct main0_in
     float2 in_var_TEXCOORD3 [[user(locn3)]];
 };
 
-fragment main0_out main0(main0_in in [[stage_in]], constant type_UniformBuffer& UniformBuffer [[buffer(0)]], constant type_UniformBuffer_1& UniformBuffer_1 [[buffer(1)]], constant type_UniformBuffer_2& UniformBuffer_2 [[buffer(2)]], texture2d<float> ColorTexture [[texture(0)]], sampler ColorSampler [[sampler(0)]])
+fragment main0_out main0(main0_in in [[stage_in]], constant type_UniformBuffer& UniformBuffer [[buffer(0)]], constant type_UniformBuffer_1& UniformBuffer_1 [[buffer(1)]], constant type_UniformBuffer_2& UniformBuffer_2 [[buffer(2)]], texture2d<float> colorTexture [[texture(0)]], sampler colorSampler [[sampler(0)]])
 {
     main0_out out = {};
     float2 _69;
@@ -55,7 +55,7 @@ fragment main0_out main0(main0_in in [[stage_in]], constant type_UniformBuffer& 
         }
         _69 = _68;
     }
-    float4 _73 = ColorTexture.sample(ColorSampler, _69);
+    float4 _73 = colorTexture.sample(colorSampler, _69);
     float3 _81;
     if (dot(in.in_var_TEXCOORD1, in.in_var_TEXCOORD1) > 0.0)
     {

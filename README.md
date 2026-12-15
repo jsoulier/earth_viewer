@@ -48,8 +48,8 @@ Follow the vcpkg instructions from [Cesium](https://cesium.com/learn/cesium-nati
 #### Windows
 
 ```bash
-git clone https://github.com/jsoulier/sdl_earth_viewer --recurse-submodules
-cd sdl_earth_viewer
+git clone https://github.com/jsoulier/earth_viewer --recurse-submodules
+cd earth_viewer
 mkdir build
 cd build
 cmake ..
@@ -61,8 +61,8 @@ cd bin
 #### Linux
 
 ```bash
-git clone https://github.com/jsoulier/sdl_earth_viewer --recurse-submodules
-cd sdl_earth_viewer
+git clone https://github.com/jsoulier/earth_viewer --recurse-submodules
+cd earth_viewer
 mkdir build
 cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release

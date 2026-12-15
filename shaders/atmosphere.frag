@@ -4,7 +4,7 @@
 struct Input
 {
     float4 Position : SV_Position;
-    float2 TexCoord : TEXCOORD0;
+    float2 Texcoord : TEXCOORD0;
 };
 
 cbuffer UniformBuffer : register(b0, space3)
@@ -104,7 +104,7 @@ float3 CalculateAtmosphericScattering(float3 O, float3 D, float tA, float tB, fl
 
 float4 main(Input input) : SV_Target
 {
-    float2 screenPosition = input.TexCoord * 2.0 - 1.0;
+    float2 screenPosition = input.Texcoord * 2.0 - 1.0;
     float3 rayOrigin = CameraPosition.xyz;
     float4 farWorldFull = mul(InverseViewProjection, float4(screenPosition, 0.0, 1.0));
     float3 rayDirection;

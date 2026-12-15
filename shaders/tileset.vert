@@ -12,7 +12,7 @@ struct Input
 {
     float3 Position : TEXCOORD0;
     float3 Normal : TEXCOORD1;
-    float2 TexCoord : TEXCOORD2;
+    float2 Texcoord : TEXCOORD2;
     float2 Overlay0 : TEXCOORD3;
 };
 
@@ -21,7 +21,7 @@ struct Output
     float4 Position : SV_Position;
     float3 WorldPosition : TEXCOORD0;
     float3 WorldNormal : TEXCOORD1;
-    float2 TexCoord : TEXCOORD2;
+    float2 Texcoord : TEXCOORD2;
     float2 Overlay0 : TEXCOORD3;
 };
 
@@ -32,7 +32,7 @@ Output main(Input input)
     output.Position.y *= -1.0;
     output.WorldPosition = mul(Model, float4(input.Position, 1.0f)).xyz;
     output.WorldNormal = mul((float3x3) Model, input.Normal);
-    output.TexCoord = input.TexCoord;
+    output.Texcoord = input.Texcoord;
     output.Overlay0 = input.Overlay0;
     return output;
 }

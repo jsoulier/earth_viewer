@@ -3,12 +3,12 @@ struct Output
     float4 Position : SV_Position;
     float3 WorldPosition : TEXCOORD0;
     float3 WorldNormal : TEXCOORD1;
-    float2 TexCoord : TEXCOORD2;
+    float2 Texcoord : TEXCOORD2;
     float2 Overlay0 : TEXCOORD3;
 };
 
-Texture2D ColorTexture : register(t0, space2);
-SamplerState ColorSampler : register(s0, space2);
+Texture2D colorTexture : register(t0, space2);
+SamplerState colorSampler : register(s0, space2);
 
 cbuffer UniformBuffer : register(b0, space3)
 {
@@ -31,7 +31,7 @@ float4 main(Output input) : SV_Target
     float2 texcoord;
     if (TileType == 0)
     {
-        texcoord = input.TexCoord;
+        texcoord = input.Texcoord;
     }
     else if (TileType == 1)
     {
@@ -42,7 +42,7 @@ float4 main(Output input) : SV_Target
     {
         texcoord = float2(0.0f, 0.0f);
     }
-    float4 color = ColorTexture.Sample(ColorSampler, texcoord);
+    float4 color = colorTexture.Sample(colorSampler, texcoord);
     float3 normal;
     if (dot(input.WorldNormal, input.WorldNormal) > 0.0)
     {
